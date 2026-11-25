@@ -6,7 +6,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#05070c">
-<title>Parsec Chronicles 3D · Build 106</title>
+<title>Parsec Chronicles 3D · Build 107</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
@@ -101,7 +101,7 @@ html.kbnav #ui button:focus,#ui button.kb{outline:2px solid #7de3ff;outline-offs
 .manualnav{position:sticky;top:0;z-index:4;display:flex;gap:.3em;flex-wrap:wrap;justify-content:center;padding:.5em;margin-bottom:.7em;background:rgba(7,13,22,.93);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--ln);border-radius:10px}
 .setbar{position:sticky;top:0;z-index:3;display:flex;flex-direction:column;gap:.5em;padding:.55em .6em;margin:-.2em 0 .5em;background:rgba(7,13,22,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--ln);border-radius:10px}
 .setsearch{font-size:.95em;padding:.5em .7em}
-.setscr{height:calc(100dvh - 16px);min-height:0;padding-top:.5em;padding-bottom:.3em;justify-content:flex-start}
+.setscr{height:calc(100dvh - 16px);min-height:0;padding-bottom:.3em;justify-content:flex-start}
 .setgroup{margin-top:.2em}
 .setcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0 1.4em;height:calc(100dvh - 234px);min-height:110px;overflow:hidden;width:100%}
 .setpanel{flex:1 1 auto;min-height:0;height:auto;width:100%;max-width:1040px;display:flex;flex-direction:column;gap:.1em}
@@ -475,7 +475,7 @@ body.hc #ui .panel{background:rgba(6,12,20,.92)}
 }
 @media(max-width:700px) and (min-height:431px){.bayhero{grid-template-columns:1fr!important}.bayops{grid-column:auto!important;display:flex!important;flex-direction:column!important}.baylower{grid-template-columns:1fr!important}}
 /* build 100: landscape phones keep the Hangar in columns, three lower cards side by side */
-@media(max-height:430px){.bayhero{grid-template-columns:repeat(3,minmax(0,1fr))!important}.bayops{grid-column:auto!important}.baylower{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:.5em!important}#ui .ugrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:.45em!important;max-width:1100px!important}}
+@media(max-height:430px){.bayhero{grid-template-columns:repeat(3,minmax(0,1fr))!important}.bayops{grid-column:auto!important}.baylower{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:.5em!important}}
 .mpc{max-width:1100px;margin:0 auto .5em;display:flex;flex-wrap:wrap;gap:.2em 1.1em;align-items:baseline;padding:.45em .9em}
 .mpc span{font-size:.85em;opacity:.85}
 .mpanel{max-width:1100px;margin:0 auto;padding:.6em .8em}
@@ -593,7 +593,8 @@ body.hc #ui .panel{background:rgba(6,12,20,.92)}
 #ui .bayops>.row .btn{min-height:54px!important;height:auto;font-size:.66em!important;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;padding:.4em .35em!important;margin-top:0!important}
 @media(max-height:430px){#ui .bayops{gap:.3em!important}#ui .bayops>.btn.primary.wide{font-size:.66em!important;min-height:56px!important}#ui .bayops>.row .btn{font-size:.6em!important;min-height:54px!important}}
 @media (max-height:500px){#ui .dtabs .dn{display:none}#ui .dsum .row.sml{display:none}#ui .dtabs{margin:.3em 0 .25em;gap:.2em}#ui .dtabs .btn{padding:.25em .45em;font-size:.74em}#ui .dtot{margin-top:0}}
-#ui .ugrid,#ui .dockcols,#ui .setcols{height:auto!important;max-height:none!important;overflow:visible!important}
+#ui .dockcols,#ui .setcols{height:auto!important;max-height:none!important;overflow:visible!important}
+#ui .ugrid{height:auto;max-height:none;overflow:visible}
 .pgbar{display:flex;align-items:center;justify-content:center;gap:.6em;grid-column:1/-1;margin:.35em 0 0;font-size:.9em}
 .pgbar .btn{min-width:2.6em}
 .pgbar .btn[disabled]{opacity:.35;pointer-events:none}
@@ -604,7 +605,16 @@ body.hc #ui .panel{background:rgba(6,12,20,.92)}
 .help table.hrow{table-layout:fixed;width:100%;margin:0}
 .help table.hrow td:first-child{width:34%}
 /* build 100: 9 upgrade tracks sit 5 + 4 on landscape phones */
-@media(max-height:430px){#ui .ugrid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+/* build 107: Shop upgrades reflow (balanced columns set by ugCols, full width, compact cards, marked scroll box) */
+#ui .ubox{position:relative;width:100%;max-width:1500px;display:flex;flex-direction:column;align-items:stretch;flex:0 0 auto}
+#ui .ubox>.ugrid{max-width:none;width:100%;margin:0;padding-right:0}
+#ui .ubox>.ugrid.scrolly{padding-right:1.1em}
+#ui .ubox>.ugrid.scrolly::before,#ui .ubox>.ugrid>.morecue{grid-column:1/-1}
+#ui .ucard .uhd{display:flex;align-items:center;justify-content:space-between;gap:.2em .45em;flex-wrap:wrap}
+#ui .ucard .uhd h3{flex:1 1 auto;min-width:0}
+#ui .ucard .uhd .tag{flex:0 0 auto;margin:0}
+#ui .ucard>.btn{letter-spacing:.04em;line-height:1.2;white-space:normal}
+@media(max-height:500px){#ui .ucard{padding:.42em .55em;gap:.26em}#ui .ucard h3{font-size:.84em}#ui .ucard .uhd .tag{font-size:.6em}#ui .ucard .ud,#ui .ucard .umg{font-size:.7em;line-height:1.3}#ui .ucard>.btn{font-size:.6em;padding:.4em .4em;min-height:40px}#ui .ubox>.ugrid{gap:.4em!important}}
 @media(max-width:520px) and (min-height:600px){#ui .ugrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 </head>
@@ -3560,10 +3570,22 @@ function uiPrep(ui){
 }
 /* build 100: Systems submenus. 1) full size; 2) denser rows; 3) a gentle scale (down to 0.85); 4) only then the settings
    list scrolls inside a marked box (border, visible scrollbar, fades and a "more below" cue). */
+/* build 107: Shop upgrades pick a balanced column count for the width (10 cards: 5 + 5, else 4 + 4 + 2, ...) */
+function ugCols(ug){
+ ug.style.removeProperty('grid-template-columns');const ui=document.getElementById('ui'),cs=getComputedStyle(ug);
+ const n=ug.querySelectorAll(':scope>.ucard').length,w=ug.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0),g=parseFloat(cs.columnGap)||8;
+ const mn=(ui&&(ui.clientHeight<=500||ui.clientWidth<=560))?150:190,mx=Math.max(1,Math.floor((w+g)/(mn+g))),rows=Math.ceil(n/Math.min(n,mx)),c=Math.max(1,Math.ceil(n/rows));
+ ug.style.setProperty('grid-template-columns','repeat('+c+',minmax(0,1fr))','important');
+}
+/* build 107: size factor of an element (zoom on the content under the menu bars, or the old whole-page scale) */
+function zoomOf(el){let f=1;for(let e=el;e&&e.id!=='ui';e=e.parentElement){const z=parseFloat(e.style.zoom);if(z>0)f*=z;const s=parseFloat(e.style.scale);if(s>0)f*=s;}return f;}
+const ZOOMOK=!!(window.CSS&&CSS.supports&&CSS.supports('zoom','0.5'));
+const FIXCH='.hubnav,.hdr,.tabs,.shopnote,.manualnav';
 function setFit(scr,H,need){
- const cur=UI.cur,SEL={cosm:'.cosgrid .cscroll',deeds:'.dscroll',shop:'.dockgrid .cscroll',help:'.panel.help>.hsec',pilots:'.pwrap>.plist'};/* build 105: + Dockyard, Manual, Pilot Select */
+ const cur=UI.cur,SEL={cosm:'.cosgrid .cscroll',deeds:'.dscroll',shop:'.dockgrid .cscroll,.ubox>.ugrid',help:'.panel.help>.hsec',pilots:'.pwrap>.plist'};/* build 105: + Dockyard, Manual, Pilot Select */
  const B=Array.prototype.slice.call(scr.querySelectorAll(SEL[cur]||'.setpane')).filter(b=>b.style.display!=='none');if(!B.length)return;
  scr.classList.remove('setdense','hcols');
+ const ug=scr.querySelector('.ubox>.ugrid');if(ug)ugCols(ug);/* build 107 */
  B.forEach(sp=>{sp.classList.remove('scrolly','scrolled','atend');sp.style.maxHeight='';const c=sp.querySelector(':scope>.morecue');if(c)c.remove();const r=sp.parentNode.querySelector(':scope>.srail');if(r)r.remove();});
  if(need()<=1)return;
  scr.classList.add('setdense');
@@ -3573,7 +3595,7 @@ function setFit(scr,H,need){
  /* every box in the row gets the same height: the tallest one shrinks by what the screen overflows */
  const ex=scr.offsetHeight-H+4,mh=Math.max(110,Math.floor(Math.max.apply(null,B.map(b=>b.offsetHeight))-ex));
  for(const sp of B){if(sp.offsetHeight<=mh)continue;
-  sp.style.maxHeight=mh+'px';sp.classList.add('scrolly');
+  sp.style.setProperty('max-height',mh+'px','important');sp.classList.add('scrolly');
   const m=document.createElement('div');m.className='morecue';m.innerHTML='<span>▼ More below · scroll</span>';sp.appendChild(m);
   /* our own scroll rail: phone browsers hide scrollbars until you scroll, so draw one that is always there */
   const rl=document.createElement('div');rl.className='srail';rl.innerHTML='<i></i>';sp.parentNode.appendChild(rl);
@@ -3593,7 +3615,7 @@ document.addEventListener('pointerdown',function(e){
  const rl=e.target&&e.target.closest?e.target.closest('#ui .srail'):null;if(!rl)return;
  const sp=rl.parentNode.querySelector(':scope>.scrolly');if(!sp)return;e.preventDefault();SWIPE.on=false;
  const k=rl.firstChild,mx=sp.scrollHeight-sp.clientHeight,y=evApp(e)[1];
- if(e.target===k){SRL.p=e.pointerId;SRL.y=y;SRL.t=sp.scrollTop;SRL.el=sp;SRL.r=mx/Math.max(1,(rl.offsetHeight-k.offsetHeight)*(+(sp.closest('.scr').style.scale)||1));return;}
+ if(e.target===k){SRL.p=e.pointerId;SRL.y=y;SRL.t=sp.scrollTop;SRL.el=sp;SRL.r=mx/Math.max(1,(rl.offsetHeight-k.offsetHeight)*zoomOf(sp));return;}
  const b=k.getBoundingClientRect(),ky=evApp({clientX:b.left+b.width/2,clientY:b.top+b.height/2})[1];
  sp.scrollBy({top:(y<ky?-1:1)*sp.clientHeight*.85,behavior:'smooth'});
 });
@@ -3624,7 +3646,8 @@ function sdrEnd(e){
 document.addEventListener('pointerup',sdrEnd,{passive:true});document.addEventListener('pointercancel',sdrEnd,{passive:true});
 function uiFit(){
  const ui=document.getElementById('ui');if(!ui||!ui.classList.contains('on')||UI.cur==='layout')return;const scr=uiPrep(ui);if(!scr)return;UI.pg=UI.pg||{};
- scr.style.scale='';const H=ui.clientHeight,W=ui.clientWidth;if(!H||!W)return;
+ scr.style.scale='';const BODY=Array.prototype.filter.call(scr.children,e=>!e.matches(FIXCH)&&!e.classList.contains('srail'));BODY.forEach(e=>{e.style.zoom='';});/* build 107 */
+ const H=ui.clientHeight,W=ui.clientWidth;if(!H||!W)return;
  const C=Array.prototype.filter.call(scr.querySelectorAll('[data-pg]'),c=>c.offsetParent!==null||c.tagName==='TBODY');
  C.forEach(c=>pgSet(c,Infinity));
  /* layout size, unaffected by the entrance animation or by our own scale */
@@ -3643,9 +3666,17 @@ function uiFit(){
   C.forEach(c=>{const k=c.dataset.pg;if(was[k]==null)delete UI.pg[k];else UI.pg[k]=was[k];pgSet(c,c._n);});
   z=1/need();
  }
- z=need()<=1?1:Math.min(1,Math.max(.42,z*.995));
- if(z<1){scr.style.transformOrigin='50% 0';scr.style.scale=String(z);}
- ui.classList.toggle('fit',need()*z<=1.002);ui.scrollTop=0;
+ /* build 107: the menu bar, header and tab rows never shrink; only the content under them does (CSS zoom takes real
+    layout room, so we can search for the largest size that fits). Old browsers without zoom still scale the whole page. */
+ if(need()>1&&BODY.length&&ZOOMOK){
+  let lo=.42,hi=1;const setZ=v=>BODY.forEach(e=>e.style.zoom=v<1?String(v):'');
+  setZ(lo);if(need()<=1){for(let k=0;k<9;k++){const m=(lo+hi)/2;setZ(m);if(need()<=1)lo=m;else hi=m;}}
+  setZ(Math.floor(lo*1000)/1000);
+ }else{
+  z=need()<=1?1:Math.min(1,Math.max(.42,z*.995));
+  if(z<1){scr.style.transformOrigin='50% 0';scr.style.scale=String(z);}
+ }
+ ui.classList.toggle('fit',need()*(+scr.style.scale||1)<=1.002);ui.scrollTop=0;
 }
 const RMQ=new WeakMap(),RST=new WeakMap();let RMQON=null;
 function rotUnits(v,on){return on?v.replace(/(\d)(dvh|svh|vh|dvw|svw|vw)\b/g,(m,d,u)=>d+({dvh:'dvw',svh:'svw',vh:'vw',dvw:'dvh',svw:'svh',vw:'vh'})[u]):v;}
@@ -3695,7 +3726,7 @@ function fsBtn(cls){if(!fsOK())return'';const on=fsOn();return'<button class="bt
 function fsSync(){const on=fsOn();document.querySelectorAll('.fsb').forEach(b=>{const t=on?'Exit fullscreen':'Fullscreen';b.title=t;b.setAttribute('aria-label',t);const l=b.querySelector('.fsl');if(l)l.textContent=t;});}
 document.addEventListener('fullscreenchange',fsSync);document.addEventListener('webkitfullscreenchange',fsSync);
 /* build 100: the build number is shown on the title screen, in Systems and on the pause menu; bump it with every build */
-const BUILD_NO=106;
+const BUILD_NO=107;
 function hdr(title){return'<div class="hdr"><button class="btn sm" data-a="back">◀ Back</button><h2>'+title+'</h2>'+(save?'<span class="cr" title="'+DIFFS[save.diff].n+' wallet">'+fmtGold(dGold(save))+'</span>':'')+fsBtn()+'</div>';}
 function reachedOf(s){if(s.free)return 500;let m=0;for(const d in s.prog.campaign){const o=s.prog.campaign[d];for(const k in o)if(o[k].stars>0&&+k>m)m=+k;}return Math.min(500,m+1);}
 function slotCount(){if(!save)return 1;if(save.free)return 5;const r=reachedOf(save);return 1+(r>100?1:0)+(r>200?1:0)+(r>300?1:0)+(r>400?1:0);}
@@ -3853,7 +3884,7 @@ const SCREENS={
  },
  shop(){
   const t=UI.tab,s=save,r=reached(),du=dUp(s);
-  let h='<div class="scr shopscr">'+hdr('Shop · '+DIFFS[s.diff].n)+'<span class="dim sml">Gear, ships and unlocks are separate on '+DIFFS[s.diff].n+'. Tech ceiling '+DMAX[s.diff]+' per track'+(gearCeil()<DMAX[s.diff]?' · Sector '+gearSector()+' allows up to Lv '+gearCeil()+' (+'+(DMAX[s.diff]/10)+' per sector)':'')+'.</span><div class="tabs"><button class="btn sm'+(t==='up'?' on':'')+'" data-a="tab" data-v="up">Upgrades</button><button class="btn sm'+(t==='dock'?' on':'')+'" data-a="tab" data-v="dock">Dockyard</button><button class="btn sm'+(t==='mods'?' on':'')+'" data-a="tab" data-v="mods">Ship Mods</button><button class="btn sm'+(t==='wmod'?' on':'')+'" data-a="tab" data-v="wmod">Weapon Mods</button></div>';
+  let h='<div class="scr shopscr">'+hdr('Shop · '+DIFFS[s.diff].n)+'<span class="dim sml shopnote">Gear, ships and unlocks are separate on '+DIFFS[s.diff].n+'. Tech ceiling '+DMAX[s.diff]+' per track'+(gearCeil()<DMAX[s.diff]?' · Sector '+gearSector()+' allows up to Lv '+gearCeil()+' (+'+(DMAX[s.diff]/10)+' per sector)':'')+'.</span><div class="tabs"><button class="btn sm'+(t==='up'?' on':'')+'" data-a="tab" data-v="up">Upgrades</button><button class="btn sm'+(t==='dock'?' on':'')+'" data-a="tab" data-v="dock">Dockyard</button><button class="btn sm'+(t==='mods'?' on':'')+'" data-a="tab" data-v="mods">Ship Mods</button><button class="btn sm'+(t==='wmod'?' on':'')+'" data-a="tab" data-v="wmod">Weapon Mods</button></div>';
   if(t==='wmod'||t==='mods'){const mpUsed=mpList(),mpT=mpTotal(),mpL=mpLeft(),MPN=k=>MODS[+k[1]].n;const LVL='Mod levels go up to Lv '+(MODLV[s.diff])+' on '+DIFFS[s.diff].n+(mlvCap()<MODLV[s.diff]?' · Lv '+(mlvCap()+1)+' opens in Sector '+mlvOpens(mlvCap()+1):'')+'.';if(t==='wmod'){h+='<div class="panel mpbar" style="max-width:1100px;margin-bottom:.6em"><span class="sml">Each weapon mod opens when its weapon unlocks. '+LVL+'</span></div>';}else{h+='<div class="panel mpbar mpc"><b>Picks '+(s.free?'all open':mpL+' / '+mpT+' free')+'</b>'+(s.free?'':'<span>'+(nextPickSector()?'next pick in Sector '+nextPickSector():'all picks earned')+'</span>')+'<span>Max Lv '+MODLV[s.diff]+(mlvCap()<MODLV[s.diff]?' · Lv '+(mlvCap()+1)+' opens in Sector '+mlvOpens(mlvCap()+1):'')+'</span><span class="dim">Pick to unlock, then fit</span></div>';}}
   if(t==='wmod'){
    h+='<div class="grid g3" style="max-width:1100px">';
@@ -3864,15 +3895,15 @@ const SCREENS={
    return h+'</div></div></div>';
   }
   if(t==='up'){
-   h+='<div class="ugrid">';
+   h+='<div class="ubox"><div class="ugrid">';
    const cap=DMAX[s.diff];
    for(const k of UPK){const u=UPG[k],l=du[k],kc=upCap(k),mx=l>=kc,c=upCost(k),lk=mx?'':upLock(k);
     const smx=k==='smag'?'<span class="sml umg">Magazine <b>'+(SING_BASE+l)+'</b>'+(mx?'':' <b>→&nbsp;'+(SING_BASE+l+1)+'</b>')+' charges</span>':'';
     const mg=k==='cap'?['Pickup magnet',magR(l),magR(l+1)]:k==='squad'?['Wingmate magnet',110+2.5*l,110+2.5*(l+1)]:null;
     const stx=k==='station'?'<span class="sml umg">Health <b>+'+Math.round(120*l/cap)+'%</b>'+(mx?'':' <b>→&nbsp;+'+Math.round(120*(l+1)/cap)+'%</b>')+' · Damage <b>+'+Math.round(80*l/cap)+'%</b></span>':'';
-    h+='<div class="card ucard"><h3>'+u.n+'</h3><span class="tag">Lv '+l+' / '+kc+'</span><span class="dim sml ud">'+u.d+'</span>'+(mg?'<span class="sml umg">'+mg[0]+' <b>'+mg[1]+'&nbsp;m</b>'+(mx?'':' <b>→&nbsp;'+mg[2]+'&nbsp;m</b>')+'</span>':'')+stx+smx+'<div class="statbar"><i style="width:'+Math.min(100,l/kc*100)+'%"></i></div>'+
-     '<button class="btn sm'+(mx||lk?' dis':(!s.free&&dGold(s)<c?' warn':''))+'" data-a="buyup" data-v="'+k+'"'+(lk?' data-tip="'+esc(u.n+': '+lk)+'"':'')+'>'+(mx?'Maxed':lk?'🔒 '+lk:'Upgrade · ◈ '+fmtNum(c))+'</button></div>';}
-   h+='</div>';
+    h+='<div class="card ucard"><div class="uhd"><h3>'+u.n+'</h3><span class="tag">Lv '+l+' / '+kc+'</span></div><span class="dim sml ud">'+u.d+'</span>'+(mg?'<span class="sml umg">'+mg[0]+' <b>'+mg[1]+'&nbsp;m</b>'+(mx?'':' <b>→&nbsp;'+mg[2]+'&nbsp;m</b>')+'</span>':'')+stx+smx+'<div class="statbar"><i style="width:'+Math.min(100,l/kc*100)+'%"></i></div>'+
+     '<button class="btn sm'+(mx||lk?' dis':(!s.free&&dGold(s)<c?' warn':''))+'" data-a="buyup" data-v="'+k+'"'+(lk?' data-tip="'+esc(u.n+': '+lk)+'"':'')+'>'+(mx?'Maxed':lk?'🔒 '+lk.replace(/^Lv (\d+) unlocks in Sector (\d+)$/,'Lv $1 · Sector $2'):'Upgrade · ◈ '+fmtNum(c))+'</button></div>';}
+   h+='</div></div>';
   }else if(t==='dock'){
    /* build 95: one preview on the left, Scout / Fighter / Defender lists on the right (same layout as Cosmetics; one 3D preview instead of fifteen, which broke on phones) */
    const shipList=dList(s,'ships'),curShip=dGet(s,'ship',0),pvi=UI.pvS>=0&&SHIPS[UI.pvS]?UI.pvS:curShip,P=SHIPS[pvi],RN=['I','II','III','IV','V'];
