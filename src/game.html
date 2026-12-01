@@ -6,7 +6,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#05070c">
-<title>Parsec Chronicles 3D · Build 108</title>
+<title>Parsec Chronicles 3D · Build 109</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
@@ -209,7 +209,7 @@ textarea{min-height:11em;font-family:ui-monospace,Consolas,monospace;font-size:.
 .sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100px,100%),1fr));gap:.4em}
 .sgrid div{background:rgba(255,255,255,.05);border-radius:8px;padding:.45em .3em;font-size:.78em;color:var(--dim)}
 .sgrid b{display:block;color:#fff;font-family:Orbitron,sans-serif;font-size:1.25em}
-@media (max-width:700px){.mgrid{grid-template-columns:repeat(5,1fr)}.set>span{flex-basis:7em}}
+@media (max-width:700px){.mgrid{gap:.25em}.mpath .mgrid{gap:.28em}.mis{min-height:2.4em;padding:.15em}.set>span{flex-basis:7em}}
 /* ===== Phase 3 - ship's console skin ===== */
 .panel{position:relative;background:repeating-linear-gradient(0deg,rgba(125,227,255,.022) 0 1px,transparent 1px 4px),var(--pn)}
 .panel::before,.panel::after{content:"";position:absolute;width:16px;height:16px;pointer-events:none;border-color:rgba(125,227,255,.5);opacity:.8}
@@ -1249,7 +1249,7 @@ addEventListener('keydown',e=>{
    case'Digit1':case'Digit2':case'Digit3':case'Digit4':case'Digit5':case'Digit6':setWeapon(+e.code.slice(5)-1);break;
   }
  }else if(state==='pause'&&(e.code==='Escape'||e.code==='KeyP')){if(UI.cur==='confirmAbort')ACT.abortNo();else ACT.resume();}
- else if(e.code==='Escape'){const b=document.querySelector('#ui [data-a=back]');if(b)b.click();}
+ else if(e.code==='Escape'){const b=document.querySelector('#ui [data-a=back]')||(state==='end'&&document.querySelector('#ui [data-a=home]'));if(b)b.click();}
  else if(e.code==='Enter'){const b=document.querySelector('#ui .btn.primary');if(b)b.click();}
 });
 addEventListener('keyup',e=>{keys[e.code]=false;});
@@ -3724,7 +3724,7 @@ function fsBtn(cls){if(!fsOK())return'';const on=fsOn();return'<button class="bt
 function fsSync(){const on=fsOn();document.querySelectorAll('.fsb').forEach(b=>{const t=on?'Exit fullscreen':'Fullscreen';b.title=t;b.setAttribute('aria-label',t);const l=b.querySelector('.fsl');if(l)l.textContent=t;});}
 document.addEventListener('fullscreenchange',fsSync);document.addEventListener('webkitfullscreenchange',fsSync);
 /* build 100: the build number is shown on the title screen, in Systems and on the pause menu; bump it with every build */
-const BUILD_NO=108;
+const BUILD_NO=109;
 function hdr(title){return'<div class="hdr"><button class="btn sm" data-a="back">◀ Back</button><h2>'+title+'</h2>'+(save?'<span class="cr" title="'+DIFFS[save.diff].n+' wallet">'+fmtGold(dGold(save))+'</span>':'')+fsBtn()+'</div>';}
 function reachedOf(s){if(s.free)return 500;let m=0;for(const d in s.prog.campaign){const o=s.prog.campaign[d];for(const k in o)if(o[k].stars>0&&+k>m)m=+k;}return Math.min(500,m+1);}
 function slotCount(){if(!save)return 1;if(save.free)return 5;const r=reachedOf(save);return 1+(r>100?1:0)+(r>200?1:0)+(r>300?1:0)+(r>400?1:0);}
@@ -4064,7 +4064,7 @@ const SCREENS={
   '<tr><td>✹ Total War</td><td>Battle against a station with +50% armour, +25% pay.</td></tr><tr><td>☠ Boss</td><td>Kill the captain, the escort and the station.</td></tr><tr><td>∞ Hunt</td><td>Free mode from the Hangar: reach the kill target.</td></tr></table>'+
   '<p>Weather: <b>ion storms</b> telegraph EMP strikes with a ring — leave it or lose your shields; <b>dust fog</b> cuts visibility.</p>'+
   '<p><b>Streaks:</b> kills within 5.5 seconds of each other build a streak worth +10% bounty each, up to +100%. <b>Elites</b> (purple) are tougher, hit harder and always drop a powerup. Bosses call reinforcements at half hull.</p>'+'<h3 id="sec-pickups">Pickups</h3><p>Wrecks and asteroids drop flotsam: gold (credits), green (repair), blue (coolant). Powerups: Medkit, Plasma restock, speed Boost, Damage ×1.5, Shield overcharge, Gold — and rarely a Singularity charge.</p>'+
-  '<h3 id="sec-hangar">Hangar</h3><p>Spend credits on upgrades, new ships (15 classes across Scout, Fighter and Defender), per-ship mods, hull colours and engine trails. Wingmates fly ships of your class tier. Deeds pay bonus credits. Export a pilot as text from Pilot Select to back it up or move it.</p><p><b>Each difficulty is its own career:</b> Cadet, Pilot and Ace keep separate upgrades, ships, mods, cosmetics and campaign progress. Upgrade ceilings are 20 / 40 / 60 levels per track, opened up as you advance: each sector you reach on that difficulty raises the limit by 2 / 4 / 6 levels, and the heavier ships, mods and finishes require the higher difficulty — a fully upgraded Cadet ship cannot carry you through Ace. Switching difficulty in the Hangar swaps your whole loadout; each difficulty also has its own credit wallet, so earnings on Cadet cannot fund an Ace run.</p></div></div>';
+  '<h3 id="sec-hangar">Hangar</h3><p>Spend credits on upgrades, new ships (24 hulls across Scout, Fighter and Defender), per-ship mods, hull colours and engine trails. Wingmates fly ships of your class tier. Deeds pay bonus credits. Export a pilot as text from Pilot Select to back it up or move it.</p><p><b>Each difficulty is its own career:</b> Cadet, Pilot and Ace keep separate upgrades, ships, mods, cosmetics and campaign progress. Upgrade ceilings are 20 / 40 / 60 levels per track, opened up as you advance: each sector you reach on that difficulty raises the limit by 2 / 4 / 6 levels, and the heavier ships, mods and finishes require the higher difficulty — a fully upgraded Cadet ship cannot carry you through Ace. Switching difficulty in the Hangar swaps your whole loadout; each difficulty also has its own credit wallet, so earnings on Cadet cannot fund an Ace run.</p></div></div>';
  },
  pause(){
   const qsl=(o,k,label,min,max,step)=>{const obj=o==='a'?audioSet:settings;return'<label class="set"><span>'+label+'</span><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+obj[k]+'" data-s="'+k+'" data-o="'+o+'"><b>'+Math.round(obj[k]*100)+'%</b></label>';};
@@ -4091,7 +4091,7 @@ const SCREENS={
   '<div class="sgrid"><div><b>'+fmtNum(m.dealt)+'</b>damage dealt</div><div><b>'+fmtNum(m.taken)+'</b>damage taken</div><div><b>×'+Math.max(1,m.best)+'</b>best streak</div><div><b>'+(m.shots?Math.min(100,Math.round((m.hitCount||0)/m.shots*100)):0)+'%</b>accuracy</div></div>'+'<div class="kv"><span>Mission pay</span><b>◈ '+fmtNum(a.reward)+'</b></div><div class="kv"><span>Salvage &amp; bounties</span><b>◈ '+fmtNum(a.bonus)+'</b></div>'+d+
   '<div class="kv" style="font-size:1.1em"><span>Total</span><b style="color:var(--gold)">◈ '+fmtNum(a.total+dg)+'</b></div>'+
   (save.free?'<span class="tag g">Free Roam — nothing saved</span>':'')+
-  '<div class="row c endbtns" style="margin-top:.4em">'+(a.win&&!m.hunt&&m.lv<500?'<button class="btn primary" data-a="next">Next mission</button><button class="btn" data-a="retry">Replay</button>':'<button class="btn primary" data-a="retry">'+(a.win?'Hunt again':'Retry')+'</button>')+'<button class="btn" data-a="home">Hangar</button></div></div></div>';
+  '<div class="row c endbtns" style="margin-top:.4em">'+(a.win&&!m.hunt&&!m.contract&&m.lv<500?'<button class="btn primary" data-a="next">Next mission</button><button class="btn" data-a="retry">Replay</button>':'<button class="btn primary" data-a="retry">'+(a.win?(m.contract?'Replay contract':'Hunt again'):'Retry')+'</button>')+'<button class="btn" data-a="home">Hangar</button></div></div></div>';
  }
 };
 function fmtNum(n){return Math.round(n).toLocaleString('en-US');}
@@ -4151,7 +4151,7 @@ function showEnd(){bhCue(false);singBank();
     if(m.hazard==='radiation')c.wRad++;else if(m.hazard==='drift')c.wDrf++;else if(m.hazard==='derelict'&&m.derelict&&m.derelict.done)c.wDer++;
     if(sqLost===0&&allies.filter(a=>a.ai&&a.ai.slot&&!a.dead).length>=6)c.fw++;
     if(m.mode==='defend'){const hs=stationOf(0);if(hs&&!hs.dead&&hs.hp>=hs.maxHp*.9)c.defP++;}}
-   if(!hunt){const o=save.prog.campaign[m.diff],old=o[m.lv]?o[m.lv].stars:0;if(stars>old)o[m.lv]={stars};let n=0;for(let s=0;s<10;s++)if(sectorCleared(s,m.diff))n++;c.sectors=Math.max(c.sectors,n);}
+   if(!hunt&&!m.contract){const o=save.prog.campaign[m.diff],old=o[m.lv]?o[m.lv].stars:0;if(stars>old)o[m.lv]={stars};let n=0;for(let s=0;s<10;s++)if(sectorCleared(s,m.diff))n++;c.sectors=Math.max(c.sectors,n);}
   }
   deeds=checkDeeds({win,noHit:m.noHit,stars,secs,hunt,kills:m.kills,mode:m.mode,lv:m.lv,diff:m.diff,hpF:player&&player.maxHp?player.hp/player.maxHp:0,waves:m.mode==='defend'?defWavesFor(m.lv):0});
   persist();
@@ -4211,8 +4211,8 @@ const ACT={
  cont(){show('brief',{lv:nextLv()});},
  launch(){const a=UI.arg;launchMission(a.lv,a.hunt);},
  resume(){if(state!=='pause')return;UI.abortConfirm=false;state='play';show('');acc=0;layoutTouch();},
- restart(){if(M&&M.mode==='range'){if(M.fs)startSchool();else startPracticeRange();return;}singBank();launchMission(M.lv,M.hunt);},
- retry(){launchMission(M.lv,M.hunt);},
+ restart(){if(M&&M.mode==='range'){if(M.fs)startSchool();else startPracticeRange();return;}singBank();if(M&&M.contract){PENDING_CONTRACT=M.contract;QA_MODE=M.contract.mode;}launchMission(M.lv,M.hunt);},
+ retry(){if(M&&M.contract){PENDING_CONTRACT=M.contract;QA_MODE=M.contract.mode;}launchMission(M.lv,M.hunt);},
  abort(){UI.abortConfirm=true;show('confirmAbort');},
  abortNo(){UI.abortConfirm=false;show('pause');},
  abortYes(){UI.abortConfirm=false;if(M&&M.mode==='range'){leaveMission();show('hangar');return;}singBank();if(!save.free){save.cnt.voy++;persist();}leaveMission();show('hangar');},
@@ -4225,7 +4225,7 @@ const ACT={
  },
  school(){startSchool();},
  rangeReset(){if(!M||M.mode!=='range')return;player.x=M.rangeCenter.x;player.y=M.rangeCenter.y;player.vx=player.vy=0;M.rdps=0;rangeSpawn(4,false);msg('RANGE RESET',60);},
- wmod(v){const i=+v;if(hasWmod(i)||!mpHas('w'+i))return;const cost=wmodCost(i);if(!save.free&&dGold(save)<cost){sfx('deny');toast('Not enough credits');return;}if(!save.wmods)save.wmods={};if(!save.wmods[save.diff])save.wmods[save.diff]={};if(!save.free)dGoldAdd(save,-cost);save.wmods[save.diff][i]=1;persist();sfx('buy');toast(WEAPONS[i].n+' mod installed');refresh();},
+ wmod(v){const i=+v;if(hasWmod(i)||!mpHas('w'+i))return;const cost=wmodCost(i);if(!save.free&&dGold(save)<cost){sfx('deny');toast('Not enough credits');return;}if(!save.wmods)save.wmods={};if(!save.wmods[save.diff])save.wmods[save.diff]={};if(!save.free)dGoldAdd(save,-cost);save.wmods[save.diff][i]=1;persist();sfx('buy');toast(WEAPONS[i].n+' mod installed');deedPing();refresh();},
  dtab(v){UI.dtab=v;{const sp=document.querySelector('#ui .dscroll');if(sp)sp.scrollTop=0;}refresh();},
  settab(v){UI.setTab=v;UI.setQ='';{const sp=document.querySelector('#ui .setpane');if(sp)sp.scrollTop=0;}refresh();},
  setclear(){UI.setQ='';refresh();},
@@ -4254,8 +4254,8 @@ const ACT={
  usetrim(v){const i=+v;if(dList(save,'trims').includes(i)){dSet(save,'trim',i);UI.pvR=-1;persist();refresh();}},
  dksel(v){UI.dk=+v;refresh();},
  set(v,el){const k=el.dataset.k;settings[k]=v==='true'?true:v==='false'?false:v;if(k==='gfx'){SOFT_AUTO=false;if(v==='classic')LS.del('pc_force3d');else LS.set('pc_force3d',1);if(SOFT_GL&&v!=='classic')toast('Software graphics — 3D will stutter. Enable hardware acceleration.');}saveSettings();applyGfx();resize();refresh();},
- preset(v){SOFT_AUTO=false;const P={quality:{gfx:'high',res:isTouch?'1080':'native',shake:1,glow:true},balanced:{gfx:'high',res:'1080',shake:1,glow:true},performance:{gfx:'low',res:'720',shake:.3,glow:false}}[v];if(!P)return;Object.assign(settings,P);saveSettings();applyGfx();resize();refresh();toast('Preset: '+v.charAt(0).toUpperCase()+v.slice(1));},
- resetcfg(){SOFT_AUTO=false;Object.assign(settings,{glow:true,hud:1,shake:1,text:1,turn:1,thrust:1,land:true,assist:true,assistAim:true,assistClimb:true,assistCm:true,assistBrace:true,assistRoll:true,hideAssisted:false,haptics:true,tbAlpha:1,mapGrid:true,gfx:isTouch?'low':'high',res:'1080',hc:false,lang:'en',cb:'none',tailCam:'float',binds:Object.assign({},DEF_BINDS)});Object.assign(audioSet,{music:.55,sfx:.8});saveSettings();applyGfx();setVol();resize();refresh();toast('Settings reset to defaults');},
+ preset(v){SOFT_AUTO=false;const P={quality:{gfx:'high',res:isTouch?'1080':'native',shake:1,glow:true},balanced:{gfx:'high',res:'1080',shake:1,glow:true},performance:{gfx:'low',res:'720',shake:.3,glow:false}}[v];if(!P)return;Object.assign(settings,P);if(P.gfx==='classic')LS.del('pc_force3d');else LS.set('pc_force3d',1);saveSettings();applyGfx();resize();refresh();toast('Preset: '+v.charAt(0).toUpperCase()+v.slice(1));},
+ resetcfg(){SOFT_AUTO=false;LS.del('pc_force3d');Object.assign(settings,{glow:true,hud:1,shake:1,text:1,turn:1,thrust:1,land:true,assist:true,assistAim:true,assistClimb:true,assistCm:true,assistBrace:true,assistRoll:true,hideAssisted:false,haptics:true,tbAlpha:1,mapGrid:true,gfx:isTouch?'low':'high',res:'1080',hc:false,lang:'en',cb:'none',tailCam:'float',binds:Object.assign({},DEF_BINDS)});Object.assign(audioSet,{music:.55,sfx:.8});saveSettings();applyGfx();setVol();resize();refresh();toast('Settings reset to defaults');},
  jump(v){UI.helpSec=String(v);UI.pg={};show('help');},
  pg(v){const a=String(v).split(':');UI.pg[a[0]]=(UI.pg[a[0]]|0)+(+a[1]||0);fitScrolls();const b=document.querySelector('#ui .pgbar [data-v="'+v+'"]:not([disabled])');if(b)b.focus();},
  layout(){if(!save){toast('Select a pilot first — layouts are saved per pilot');return;}editLayout=true;if(!TEL)buildTouch();show('layout');layoutTouch();},
