@@ -1,0 +1,13 @@
+# Local-only source, build, QA, and tooling (never published to GitHub Pages)
+node_modules/
+.entry.js
+.bundle.js
+*.log
+src/
+qa/
+build.mjs
+package.json
+package-lock.json
+publish.sh
+privacy.html
+ROADMAP.md
