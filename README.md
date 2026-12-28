@@ -1,4 +1,4 @@
-# Parsec Chronicles 3D · Build 140
+# Parsec Chronicles 3D · Build 141
 
 A single-file, fully offline 3D space-combat game. Fly 42 procedural starfighters across 500 missions and 10 sectors — command tactical fleet battles, unlimited Free Hunts, recon sorties, escort convoys, and boss duels across four playable perspectives.
 
