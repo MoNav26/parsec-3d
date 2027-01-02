@@ -1,4 +1,4 @@
-# Parsec Chronicles 3D · Build 141
+# Parsec Chronicles · Build 142
 
 A single-file, fully offline 3D space-combat game. Fly 42 procedural starfighters across 500 missions and 10 sectors — command tactical fleet battles, unlimited Free Hunts, recon sorties, escort convoys, and boss duels across four playable perspectives.
 
@@ -6,7 +6,7 @@ A single-file, fully offline 3D space-combat game. Fly 42 procedural starfighter
 
 No install, no network needed at runtime — everything (three.js, fonts, procedural textures, shaders, Web Audio music & SFX) is bundled into one self-contained `index.html`. Works on desktop and mobile.
 
-![Parsec Chronicles 3D Orbital Showcase](screenshots/splash.png)
+![Parsec Chronicles Orbital Showcase](screenshots/splash.png)
 
 ## What's New & Highlights
 - **Four Perspectives, One Game.** Switch seamlessly between **Diorama** (default tilt-shift tabletop), **Cockpit** (press **B** — true 3D flight volume with full vertical pitch loops, rotating holographic pitch ladder & artificial horizon, bank-angle arc, top-center heading compass with target bearing caret, integrated Throttle/Target MFDs, dynamic speed/afterburner FOV kick, and peripheral speed streaks), **Tail / Chase** camera (floating or fixed chase cam with pitch-coupled elevation, lateral bank sweep, projected 3D forward boresight reticle, true 3D tactical target brackets with range readouts, and telemetry card), and **Classic 2D** fallback.
